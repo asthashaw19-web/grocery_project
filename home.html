@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Grocery AI</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #0f172a, #1e293b);
+    color: white;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    background: #020617;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    color: #aaa;
+    text-decoration: none;
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 20px;
+}
+
+/* Top bar */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    width: 300px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 12px 20px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* Products row */
+.products {
+    display: flex;
+    gap: 10px;
+}
+
+.product {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 10px;
+    border-bottom: 1px solid #444;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>🛒 SmartGrocer</h2>
+    <a href="#" style = "color:#38bdf8;">Dashboard</a>
+    <a href="#"style = "color:#38bdf8;" >Compare</a>
+    <a href="#"style = "color:#38bdf8;" >Budget</a>
+    <a href="#"style = "color:#38bdf8;" >Settings</a>
+</div>
+
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="item" placeholder="Search grocery..." list="items">
+
+            <datalist id="items">
+              <option value="Milk">
+              <option value="Rice">
+              <option value="Bread">
+              <option value="Eggs">
+              <option value="Oil">
+            </datalist>
+            
+            <button>Search</button>
+        </form>
+    </div>
+
+    <h1>Welcome Back 👋</h1>
+
+    <div class="grid">
+
+        <!-- LEFT SIDE -->
+        <div>
+
+            <div class="card">
+                <h2>💸 Best Deal</h2>
+                <p>Milk - ₹48 (Zepto)</p>
+            </div>
+
+            <div class="card">
+                <h2>📊 Budget Tracker</h2>
+                <p>Spent: ₹150 / ₹250</p>
+                <p>Saved: ₹30</p>
+            </div>
+
+            <div class="card">
+                <h2>🛍️ Popular Items</h2>
+                <div class="products">
+                    <div class="product">Milk</div>
+                    <div class="product">Eggs</div>
+                    <div class="product">Bread</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div>
+
+            <div class="card">
+                <h2>📈 Price Insight</h2>
+                <p>Prices are increasing</p>
+                <p>Buy now if urgent</p>
+            </div>
+
+            <div class="card">
+                <h2>🏪 Compare Stores</h2>
+
+                <table>
+                    <tr>
+                        <th>Store</th>
+                        <th>Price</th>
+                    </tr>
+                    <tr>
+                        <td>Blinkit</td>
+                        <td>₹55</td>
+                    </tr>
+                    <tr>
+                        <td>Zepto</td>
+                        <td>₹48</td>
+                    </tr>
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
